@@ -17,6 +17,8 @@ Os lançamentos são feitos à mão, pensados para serem rápidos no celular.
   como referência) e metas de economia com quanto guardar por mês até o prazo.
 - **Ajustes:** categorias, backup (exportar/importar JSON), dados de exemplo.
 
+No ar em **https://eduumarquez.github.io/financas-pessoais/** (publicado a cada push na `main`).
+
 ## Onde ficam os dados
 
 - **No aparelho:** uma cópia de trabalho no `localStorage`. O app funciona sem internet.
