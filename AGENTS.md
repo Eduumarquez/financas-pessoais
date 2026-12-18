@@ -4,6 +4,7 @@
 - Antes do PR, deixe passando: `npm ci`, `npm test`, `npm run lint`, `npm run build`.
 - Dinheiro é sempre inteiro em centavos. Regras de cálculo ficam em `src/lib/financas.ts`,
   como funções puras e com teste.
-- Os dados são pessoais e ficam no navegador do dono. Não adicione envio de dados para
-  serviços externos sem pedido explícito.
+- Os dados são pessoais. Ficam no navegador e, com login, no projeto Supabase
+  `financas-pessoais` (não confundir com o projeto `sac`). Não envie dados para outros serviços.
+- Mudanças no banco: só como migração nova em `supabase/migrations/`, com RLS em toda tabela.
 - Textos da interface em português do Brasil.

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Lancamento } from "@/lib/financas";
 import { FormLancamento, type Rascunho } from "./FormLancamento";
+import { IndicadorSincronia } from "./Sincronia";
 import { Modal } from "./ui";
 
 const LINKS = [
@@ -46,6 +47,7 @@ export function Moldura({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
+          <IndicadorSincronia />
         </div>
       </header>
 

@@ -2,6 +2,7 @@
 
 import { Plus, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
+import { CartaoSincronia } from "@/components/Sincronia";
 import { Bolinha, Botao, Cartao, Entrada, Selecao, Titulo } from "@/components/ui";
 import { type TipoCategoria, hojeISO } from "@/lib/financas";
 import { dadosDeExemplo, dadosIniciais } from "@/lib/seed";
@@ -107,9 +108,10 @@ export default function Ajustes() {
         </Cartao>
 
         <div className="space-y-3">
-          <Cartao titulo="Seus dados">
+          <CartaoSincronia />
+          <Cartao titulo="Backup">
             <p className="mb-3 text-sm text-zinc-600">
-              Tudo fica salvo <strong>só neste navegador</strong>. Faça backup de vez em quando e use-o para levar os dados para outro aparelho.
+              Uma cópia em arquivo dos seus dados. Vale a pena baixar de vez em quando, mesmo com a sincronização ligada.
             </p>
             <div className="flex flex-wrap gap-2">
               <Botao onClick={exportar}>Baixar backup</Botao>

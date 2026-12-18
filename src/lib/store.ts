@@ -1,7 +1,7 @@
 "use client";
 
-// Os dados ficam só neste navegador (localStorage). Nada sai do seu aparelho.
-// Para levar para outro aparelho, use Ajustes → Exportar / Importar.
+// Os dados ficam no navegador (localStorage), que funciona como cópia local.
+// Com a sincronização ligada (src/lib/nuvem.ts), cada alteração também vai para o Supabase.
 
 import { useSyncExternalStore } from "react";
 import type { Dados } from "./financas";
@@ -51,10 +51,27 @@ export function useDados(): Dados {
   return useSyncExternalStore(inscrever, ler, () => VAZIO);
 }
 
-export function salvar(alterar: (d: Dados) => Dados) {
-  const novo = alterar(ler());
-  localStorage.setItem(CHAVE, JSON.stringify(novo));
+export type Alteracao = (d: Dados) => Dados;
+let aoAlterar: ((f: Alteracao) => void) | null = null;
+
+/** A sincronização se registra aqui para saber de cada alteração feita pela pessoa. */
+export function registrarSincronia(fn: ((f: Alteracao) => void) | null) {
+  aoAlterar = fn;
+}
+
+export function lerDados(): Dados {
+  return ler();
+}
+
+/** Grava só neste aparelho, sem avisar a sincronização (usado ao receber dados da nuvem). */
+export function gravarLocal(d: Dados) {
+  localStorage.setItem(CHAVE, JSON.stringify(d));
   ouvintes.forEach((fn) => fn());
+}
+
+export function salvar(alterar: Alteracao) {
+  gravarLocal(alterar(ler()));
+  aoAlterar?.(alterar);
 }
 
 export function substituirTudo(d: Dados) {
