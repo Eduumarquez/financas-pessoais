@@ -226,7 +226,7 @@ export async function criarConta(email: string, senha: string): Promise<{ erro: 
   const { data, error } = await sb().auth.signUp({
     email,
     password: senha,
-    options: { emailRedirectTo: window.location.origin },
+    options: { emailRedirectTo: `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/` },
   });
   if (error) return { erro: mensagemDeErro(error), confirmar: false };
   return { erro: null, confirmar: !data.session };
